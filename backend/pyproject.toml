@@ -1,0 +1,14 @@
+[project]
+name = "terramind-a-multiagent-travel-planner-with-langgraph"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = [
+    "airportsdata==20261207",
+    "fastapi[standard]==0.168.1",
+    "langchain==1.6.0",
+    "langchain-core==1.9.5",
+    "langgraph==1.3.4",
+    "pycountry==26.2.16",
+    "python-dotenv==1.2.4",
+    "uvicorn==0.58.0",
+]
