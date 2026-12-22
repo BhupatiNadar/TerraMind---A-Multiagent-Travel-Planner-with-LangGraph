@@ -1,0 +1,90 @@
+# ========================================
+# Python
+# ========================================
+__pycache__/
+*.py[codz]
+*$py.class
+
+# Python virtual environments
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Python cache and testing
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.dmypy.json
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+
+# ========================================
+# Node.js
+# ========================================
+**/node_modules/
+
+# ========================================
+# Next.js
+# ========================================
+**/.next/
+**/out/
+
+# Build outputs
+**/build/
+**/dist/
+
+# ========================================
+# Environment variables and secrets
+# ========================================
+.env
+.env.*
+.envrc
+
+# Allow example environment files
+!.env.example
+!.env.sample
+
+# ========================================
+# Package manager
+# ========================================
+.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# ========================================
+# Logs
+# ========================================
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# ========================================
+# IDE and operating system
+# ========================================
+.DS_Store
+*.pem
+.vscode/
+.idea/
+
+# ========================================
+# TypeScript
+# ========================================
+*.tsbuildinfo
+
+# ========================================
+# Other
+# ========================================
+.vercel/
+tempCodeRunnerFile.py

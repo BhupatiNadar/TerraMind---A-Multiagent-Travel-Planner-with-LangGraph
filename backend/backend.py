@@ -20,8 +20,8 @@ from langchain_core.messages import AnyMessage,HumanMessage,AIMessage,SystemMess
 from langchain_groq import ChatGroq
 from langchain_core.runnables import RunnableConfig
 
-from tools.tavilty_tool import tavily_search
-from tools.flight_tool import search_flights
+from .tools.tavilty_tool import tavily_search
+from .tools.flight_tool import search_flights
 
 from pydantic import SecretStr
 
@@ -197,7 +197,7 @@ travel_graph=graph.compile(checkpointer=checkpointer)
 
 def run_travel_agent(user_input:str,thread_id:str | None=None):
     if not thread_id:
-        thread_id=f"user_{uuid.uuid4.hex}"
+        thread_id=f"user_{uuid.uuid4().hex}"
         
     config : RunnableConfig ={
         "configurable":{
@@ -223,13 +223,13 @@ def run_travel_agent(user_input:str,thread_id:str | None=None):
     
     return {
         "thread_id":thread_id,
-        "ansmer":final_result,
+        "answer":final_result,
         "flight_results":result.get("flight_results",""),
         "hotel_results":result.get("hotel_results",""),
         "itinerary":result.get("itinerary",""),
         "llm_calls":result.get("llm_calls",0),
     }
     
-res=run_travel_agent(user_input="plan a complete 7 days India trip from Bangladesh including flights,hotels and sightseeing under 2 Lakhs",thread_id="test_user")
+# res=run_travel_agent(user_input="plan a complete 7 days India trip from Bangladesh including flights,hotels and sightseeing under 2 Lakhs",thread_id="test_user")
 
-print(res)
+# print(res)
