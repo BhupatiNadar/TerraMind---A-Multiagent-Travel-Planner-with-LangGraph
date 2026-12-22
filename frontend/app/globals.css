@@ -1,1 +1,43 @@
 @import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background: #0b1220;
+  font-family: var(--font-geist-sans), sans-serif;
+}
+
+::selection {
+  color: #07131b;
+  background: #7dd3fc;
+}
+
+.tm-reveal {
+  animation: tm-rise-in 700ms cubic-bezier(0.2, 0.75, 0.3, 1) both;
+}
+
+@keyframes tm-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
