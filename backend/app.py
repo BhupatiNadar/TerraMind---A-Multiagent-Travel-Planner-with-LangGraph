@@ -8,7 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from pydantic import BaseModel
 
-from .backend import run_travel_agent
+from .main import run_travel_agent
 
 BASE_DIR=Path(__file__).resolve().parent
 
@@ -28,6 +28,20 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+@app.get("/")
+def root():
+
+    return {
+        "message": "Welcome to TerraMind API",
+        "status": "running"
+    }
+    
+@app.get("/health")
+def health_check():
+
+    return {
+        "status": "healthy"
+    }
 
 class TravelRequest(BaseModel):
     message:str

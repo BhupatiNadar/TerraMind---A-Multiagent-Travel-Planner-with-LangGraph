@@ -10,3 +10,14 @@ tavily-python
 psycopg==3.3.10
 langgraph-checkpoint-postgres
 langchain_groq==1.2.1
+# Database ORM
+sqlalchemy
+# Database migrations
+alembic
+# Environment configuration
+pydantic-settings
+# Email validation
+email-validator
+# Authentication
+pyjwt
+pwdlib[argon2]
