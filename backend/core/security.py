@@ -6,6 +6,9 @@ from pwdlib import PasswordHash
 
 from backend.core.config import settings
 
+import hashlib
+import secrets
+
 
 # Initialize Argon2 password hasher
 password_hasher = PasswordHash.recommended()
@@ -92,3 +95,30 @@ def decode_access_token(token: str) -> dict[str, Any]:
         raise jwt.InvalidTokenError("Invalid token type")
 
     return payload
+
+
+# =====================================
+# REFRESH TOKEN GENERATION
+# =====================================
+
+def create_refresh_token() -> str:
+    """
+    Generate a cryptographically secure
+    opaque refresh token.
+    """
+
+    return secrets.token_urlsafe(64)
+
+
+# =====================================
+# REFRESH TOKEN HASHING
+# =====================================
+
+def hash_refresh_token(token: str) -> str:
+    """
+    Hash refresh token using SHA-256.
+    """
+
+    return hashlib.sha256(
+        token.encode("utf-8")
+    ).hexdigest()

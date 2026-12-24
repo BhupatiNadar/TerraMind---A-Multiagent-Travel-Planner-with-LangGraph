@@ -1,3 +1,4 @@
+from typing  import Literal
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -10,6 +11,14 @@ class Settings(BaseSettings):
 
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 15
     REFRESH_TOKEN_EXPIRE_DAYS: int = 7
+    
+    REFRESH_TOKEN_COOKIE_NAME: str = "terramind_refresh"
+    REFRESH_TOKEN_COOKIE_SECURE: bool = False
+    REFRESH_TOKEN_COOKIE_SAMESITE: Literal[
+        "lax",
+        "strict",
+        "none",
+    ] = "lax"
 
     FRONTEND_URL: str = "http://localhost:3000"
 
