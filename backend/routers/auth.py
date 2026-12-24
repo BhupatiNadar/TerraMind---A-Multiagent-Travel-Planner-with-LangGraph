@@ -1,6 +1,7 @@
 from datetime import datetime, timedelta, timezone
 from typing import Annotated
 from fastapi import Cookie
+from backend.services.email_verification_service import send_verification_email
 
 import jwt
 
@@ -123,18 +124,12 @@ def create_auth_response(
 # USER SIGNUP
 # =====================================
 
-@router.post(
-    "/signup",
-    response_model=AuthResponse,
-    status_code=status.HTTP_201_CREATED,
-)
+@router.post("/signup")
 def signup(
-    user_data: UserSignup,
-    response: Response,
-    db: Annotated[Session, Depends(get_db)],
+    request: UserSignup,
+    db: Session = Depends(get_db),
 ):
-
-    email = str(user_data.email).strip().lower()
+    email = str(request.email).lower()
 
     existing_user = db.scalar(
         select(User).where(User.email == email)
@@ -143,47 +138,35 @@ def signup(
     if existing_user:
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
-            detail="Email is already registered",
+            detail="Email is already registered.",
         )
 
-    new_user = User(
-        name=user_data.name.strip(),
+    user = User(
+        name=request.name,
         email=email,
-        hashed_password=hash_password(user_data.password),
+        hashed_password=hash_password(request.password),
+        is_verified=False,
     )
 
     try:
-        db.add(new_user)
+        db.add(user)
         db.flush()
 
-        refresh_token = create_refresh_token()
+        send_verification_email(db, user)
 
-        refresh_record = RefreshToken(
-            token_hash=hash_refresh_token(refresh_token),
-            user_id=new_user.id,
-            expires_at=(
-                datetime.now(timezone.utc)
-                + timedelta(days=settings.REFRESH_TOKEN_EXPIRE_DAYS)
-            ),
-        )
-
-        db.add(refresh_record)
-        db.commit()
-        db.refresh(new_user)
-
-    except IntegrityError:
+    except Exception:
         db.rollback()
-
         raise HTTPException(
-            status_code=status.HTTP_409_CONFLICT,
-            detail="Email is already registered",
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Unable to complete registration. Please try again.",
         )
 
-    return create_auth_response(
-        new_user,
-        refresh_token,
-        response,
-    )
+    db.refresh(user)
+
+    return {
+        "message": "Account created. Please check your email to verify your account.",
+        "user": UserResponse.model_validate(user),
+    }
 
 
 # =====================================
@@ -214,6 +197,12 @@ def login(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid email or password",
             headers={"WWW-Authenticate": "Bearer"},
+        )
+    
+    if not user.is_verified:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Please verify your email before logging in.",
         )
 
     if not user.is_active:

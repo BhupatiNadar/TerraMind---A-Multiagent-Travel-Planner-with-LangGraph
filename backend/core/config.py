@@ -27,6 +27,14 @@ class Settings(BaseSettings):
         env_file_encoding="utf-8",
         extra="ignore"
     )
+    
+    # Gmail SMTP
+    SMTP_HOST: str = "smtp.gmail.com"
+    SMTP_PORT: int = 587
+    SMTP_USERNAME: str
+    SMTP_PASSWORD: str
+    SMTP_FROM_EMAIL: str
+    SMTP_TIMEOUT_SECONDS: int = 20
 
 
 settings = Settings()  # pyright: ignore[reportCallIssue]  # Values are loaded from the environment.

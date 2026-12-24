@@ -122,3 +122,13 @@ def hash_refresh_token(token: str) -> str:
     return hashlib.sha256(
         token.encode("utf-8")
     ).hexdigest()
+    
+
+def create_email_verification_token() -> str:
+    """Generate a cryptographically secure verification token."""
+    return secrets.token_urlsafe(32)
+
+
+def hash_email_verification_token(token: str) -> str:
+    """Store only the SHA-256 hash of the verification token."""
+    return hashlib.sha256(token.encode("utf-8")).hexdigest()

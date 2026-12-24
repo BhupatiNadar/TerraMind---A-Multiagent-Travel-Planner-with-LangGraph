@@ -14,6 +14,8 @@ from .routers.test_auth import router as test_auth_router
 
 from .routers.auth import router as auth_router
 
+from .routers.email_verification import router as email_verification_router
+
 BASE_DIR=Path(__file__).resolve().parent
 
 app=FastAPI(
@@ -23,7 +25,7 @@ app=FastAPI(
 )
 
 app.include_router(test_auth_router)
-
+app.include_router(email_verification_router)
 app.include_router(auth_router)
 
 app.add_middleware(
