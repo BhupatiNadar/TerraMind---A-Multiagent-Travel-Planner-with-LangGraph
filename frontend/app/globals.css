@@ -41,3 +41,23 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* TerraMind Chat Scrollbar */
+
+.chat-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #34483a transparent;
+}
+
+.chat-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chat-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chat-scrollbar::-webkit-scrollbar-thumb {
+  background: #34483a;
+  border-radius: 20px;
+}
