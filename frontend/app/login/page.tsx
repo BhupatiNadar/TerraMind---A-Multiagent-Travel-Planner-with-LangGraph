@@ -2,6 +2,8 @@
 import LoginForm from "@/components/auth/LoginForm";
 import LoginVisual from "@/components/auth/LoginVisual";
 
+export const instant = false;
+
 export default function LoginPage() {
   return (
     <main className="h-screen overflow-hidden bg-white">

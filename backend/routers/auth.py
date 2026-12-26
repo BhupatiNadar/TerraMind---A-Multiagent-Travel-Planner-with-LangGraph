@@ -220,6 +220,19 @@ def login(
     )
 
 
+@router.get(
+    "/me",
+    response_model=UserResponse,
+)
+def get_authenticated_user(
+    current_user: Annotated[
+        User,
+        Depends(get_current_active_user),
+    ],
+) -> User:
+    return current_user
+
+
 # =====================================
 # REFRESH ACCESS TOKEN
 # =====================================

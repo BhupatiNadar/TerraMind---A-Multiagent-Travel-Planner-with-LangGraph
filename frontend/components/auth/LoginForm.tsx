@@ -80,7 +80,7 @@ export default function LoginForm() {
 
       setSuccess("Login successful! Redirecting...");
 
-      router.replace("/chat");
+      router.replace("/");
     } catch (err) {
       console.error("Login error:", err);
       setError(

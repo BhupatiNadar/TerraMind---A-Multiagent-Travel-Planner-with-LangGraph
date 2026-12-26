@@ -36,7 +36,7 @@ export default function Hero() {
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <Link
-              href="/plan-trip"
+              href="/chat"
               className="group inline-flex min-h-13 items-center justify-center gap-3 rounded-full bg-cyan-300 px-7 text-sm font-semibold text-[#07131B] shadow-[0_10px_40px_rgba(56,189,248,0.18)] transition duration-200 hover:-translate-y-0.5 hover:bg-cyan-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-200"
             >
               Start planning
